@@ -1,0 +1,57 @@
+@import './styles/theme.css';
+
+/*
+ * PAC wordmark face (AXES BC).
+ *
+ * TODO(licensing): the source file at `/fonts/axes-bc.*` was placed here
+ * pending a properly licensed copy. Auto-fetch from public free-font
+ * aggregators failed (sites gate downloads behind JS), so the user is
+ * expected to drop the file into `public/fonts/`. Accepted formats in
+ * preference order: woff2 → woff → otf → ttf. If only a TTF is available
+ * the loader still works; converting to woff2 later trims ~70 % of the
+ * payload. Must replace this with a verified-licensed copy before shipping
+ * PAC publicly. See package memory `feedback-licensing-grey-market-fonts`
+ * if you add one.
+ *
+ * Loader is multi-src so whatever extension you drop will be picked up
+ * without editing this file. Browser tries woff2 first, falls back through
+ * the others.
+ */
+@font-face {
+  font-family: 'AXES BC';
+  src:
+    url('/fonts/axes-bc.woff2') format('woff2'),
+    url('/fonts/axes-bc.woff')  format('woff'),
+    url('/fonts/axes-bc.otf')   format('opentype'),
+    url('/fonts/axes-bc.ttf')   format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-border-strong));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-fg-subtle));
+}

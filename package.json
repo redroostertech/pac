@@ -1,0 +1,44 @@
+{
+  "name": "pac",
+  "productName": "PAC",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PAC (Personal AI Companion): meeting capture, transcription, and AI-drafted Jira/Confluence artifacts. Talks to the LANA-AI @meet backend app.",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:preload": "node scripts/build-preload.mjs",
+    "watch:preload": "node scripts/build-preload.mjs --watch",
+    "generate:dock-icon": "node scripts/generate-dock-icon.cjs",
+    "generate:icons": "node scripts/generate-icons.cjs",
+    "predev": "node scripts/kill-port.js 5273 && npm run build:preload",
+    "dev": "vite",
+    "prebuild": "npm run build:preload",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "electron": "^32.2.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vite-plugin-electron": "^0.28.8",
+    "vite-plugin-electron-renderer": "^0.14.6"
+  }
+}

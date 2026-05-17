@@ -1,0 +1,47 @@
+/* Theme tokens. Values are space-separated RGB triplets so Tailwind opacity
+   modifiers (`bg-surface/40`) continue to work via `rgb(var(--token) / <alpha-value>)`.
+   The root selector covers both "no attribute set yet" and explicit dark so the
+   FOUC-prevention boot script can lazily set `data-theme` without flashing. */
+
+:root,
+:root[data-theme='dark'] {
+  --c-surface: 11 13 18;
+  --c-surface-elevated: 17 20 27;
+  --c-surface-hover: 26 31 42;
+  --c-surface-sunken: 7 9 13;
+  --c-fg: 227 231 240;
+  --c-fg-muted: 138 146 166;
+  --c-fg-subtle: 91 100 120;
+  --c-fg-inverse: 11 13 18;
+  --c-border: 38 45 59;
+  --c-border-strong: 58 66 85;
+  --c-accent: 108 92 231;
+  --c-accent-hover: 132 120 238;
+  --c-accent-fg: 255 255 255;
+  --c-success: 16 185 129;
+  --c-warning: 245 158 11;
+  --c-danger: 239 68 68;
+  --c-rec: 239 68 68;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --c-surface: 255 255 255;
+  --c-surface-elevated: 255 255 255;
+  --c-surface-hover: 244 244 245;
+  --c-surface-sunken: 250 250 250;
+  --c-fg: 24 24 27;
+  --c-fg-muted: 82 82 91;
+  --c-fg-subtle: 113 113 122;
+  --c-fg-inverse: 255 255 255;
+  --c-border: 228 228 231;
+  --c-border-strong: 212 212 216;
+  --c-accent: 99 82 222;
+  --c-accent-hover: 81 67 195;
+  --c-accent-fg: 255 255 255;
+  --c-success: 5 150 105;
+  --c-warning: 217 119 6;
+  --c-danger: 220 38 38;
+  --c-rec: 220 38 38;
+  color-scheme: light;
+}

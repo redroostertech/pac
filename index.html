@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PAC</title>
+    <link rel="icon" type="image/png" href="/pac-icon-light.png" />
+    <script>
+      // FOUC-prevention: resolve the persisted theme before React mounts so
+      // the first paint matches the user's preference. Kept inline to avoid
+      // a network round-trip during boot. Reads BOTH the new `pac:theme` key
+      // (post-rename) and the legacy `lana-companion:theme` key (for first
+      // boot before the in-app migration shim runs in src/main.tsx).
+      (function () {
+        try {
+          var stored = null;
+          try {
+            stored = localStorage.getItem('pac:theme')
+              || localStorage.getItem('lana-companion:theme');
+          } catch (_) {}
+          var mode = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'light';
+          var resolved;
+          if (mode === 'system') {
+            resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          } else {
+            resolved = mode;
+          }
+          document.documentElement.dataset.theme = resolved;
+        } catch (_) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-surface text-fg">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
